@@ -510,9 +510,298 @@
     .form-grid { grid-template-columns: 1fr; }
     .stats-bar { gap: 8px; }
   }
+
+  /* ===== GAMIFICATION ===== */
+  .xp-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .xp-bar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,0.05), rgba(255,101,132,0.03));
+    pointer-events: none;
+  }
+
+  .level-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .level-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .level-icon {
+    font-size: 28px;
+    filter: drop-shadow(0 0 8px rgba(108,99,255,0.6));
+    animation: pulse-icon 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-icon {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .level-info {}
+  .level-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .level-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .xp-count {
+    text-align: left;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .xp-count span {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent4);
+  }
+
+  .xp-bar {
+    height: 10px;
+    background: var(--surface3);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6c63ff, #ff6584);
+    border-radius: 99px;
+    transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1);
+    position: relative;
+  }
+
+  .xp-fill::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4));
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  .xp-next {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: left;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Streak */
+  .streak-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .streak-fire {
+    font-size: 20px;
+    animation: fire 0.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes fire {
+    from { transform: rotate(-5deg) scale(1); }
+    to { transform: rotate(5deg) scale(1.1); }
+  }
+
+  .streak-label {
+    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .streak-num {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--accent4);
+    margin-right: auto;
+  }
+
+  /* Badges section */
+  .badges-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+  }
+
+  .badges-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badges-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-width: 64px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .badge-item.unlocked {
+    border-color: rgba(108,99,255,0.5);
+    background: rgba(108,99,255,0.1);
+    box-shadow: 0 0 12px rgba(108,99,255,0.2);
+  }
+
+  .badge-item.unlocked .badge-icon { filter: none; }
+  .badge-item.locked .badge-icon { filter: grayscale(1) opacity(0.3); }
+
+  .badge-icon { font-size: 22px; }
+  .badge-name {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: center;
+    font-family: 'Tajawal', sans-serif;
+    line-height: 1.2;
+  }
+
+  .badge-item.unlocked .badge-name { color: var(--accent); }
+
+  .badge-new {
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    background: var(--accent2);
+    color: white;
+    font-size: 8px;
+    font-weight: 900;
+    padding: 1px 5px;
+    border-radius: 99px;
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* XP Popup */
+  .xp-popup {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--accent4);
+    text-shadow: 0 0 10px rgba(247,151,30,0.8);
+    animation: xpFloat 1.5s ease-out forwards;
+  }
+
+  @keyframes xpFloat {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-40px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-80px) scale(0.8); }
+  }
+
+  /* Confetti canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* Level up overlay */
+  .levelup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInOverlay 0.3s ease;
+  }
+
+  @keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .levelup-card {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 24px;
+    padding: 40px 48px;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(108,99,255,0.5);
+    animation: levelupPop 0.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes levelupPop {
+    from { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .levelup-emoji { font-size: 60px; margin-bottom: 12px; }
+  .levelup-title { font-size: 13px; color: var(--text-muted); font-family: 'Tajawal', sans-serif; }
+  .levelup-level { font-size: 36px; font-weight: 900; color: var(--accent); margin: 6px 0; }
+  .levelup-name { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 20px; }
+  .levelup-btn {
+    background: linear-gradient(135deg, var(--accent), #ff6584);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 32px;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .levelup-btn:hover { transform: scale(1.05); }
 </style>
 </head>
 <body>
+
+<canvas id="confettiCanvas"></canvas>
 
 <div class="notif-panel" id="notifPanel"></div>
 
@@ -523,6 +812,36 @@
     <div class="header-subtitle">نظم يومك، وتتبع وقتك ✨</div>
     <div class="live-clock" id="liveClock">00:00:00</div>
   </header>
+
+  <!-- XP & Level Bar -->
+  <div class="xp-bar-wrap">
+    <div class="level-row">
+      <div class="level-badge">
+        <div class="level-icon" id="levelIcon">🌱</div>
+        <div class="level-info">
+          <div class="level-title" id="levelTitle">المستوى 1</div>
+          <div class="level-sub" id="levelName">المبتدئ</div>
+        </div>
+      </div>
+      <div class="xp-count"><span id="xpCount">0</span> XP</div>
+    </div>
+    <div class="xp-bar">
+      <div class="xp-fill" id="xpFill" style="width:0%"></div>
+    </div>
+    <div class="xp-next" id="xpNext">باقيلك 100 XP للمستوى الجاي</div>
+    <div class="streak-row">
+      <div class="streak-fire">🔥</div>
+      <div class="streak-label">سلسلة الأيام:</div>
+      <div class="streak-num" id="streakNum">0</div>
+      <div style="font-size:11px;color:var(--text-muted);font-family:'Tajawal',sans-serif">يوم متتالي</div>
+    </div>
+  </div>
+
+  <!-- Badges -->
+  <div class="badges-section">
+    <h3>🏆 الإنجازات</h3>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
 
   <div class="stats-bar">
     <div class="stat-card total">
@@ -551,7 +870,7 @@
 
   <div class="notif-banner" id="notifBanner">
     <span>🔔</span>
-    <span style="flex:1">فعّل الإشعارات باش تجي ليك التنبيهات ديال المهام</span>
+    <span style="flex:1">اضغط هنا باش يشتغل الصوت والاهتزاز ديال التنبيهات</span>
     <button class="btn-enable-notif" onclick="requestNotifPermission()">فعّل</button>
   </div>
 
@@ -588,6 +907,222 @@
 </div>
 
 <script>
+// ====== GAMIFICATION SYSTEM ======
+const LEVELS = [
+  { level:1,  name:'المبتدئ',      icon:'🌱', xpNeeded:0   },
+  { level:2,  name:'المتعلم',      icon:'📚', xpNeeded:100 },
+  { level:3,  name:'المنظم',       icon:'📋', xpNeeded:250 },
+  { level:4,  name:'المنتج',       icon:'⚡', xpNeeded:500 },
+  { level:5,  name:'المحترف',      icon:'🎯', xpNeeded:900 },
+  { level:6,  name:'الأسطورة',     icon:'🔥', xpNeeded:1500},
+  { level:7,  name:'البطل',        icon:'👑', xpNeeded:2500},
+  { level:8,  name:'الخارق',       icon:'🚀', xpNeeded:4000},
+  { level:9,  name:'الإله',        icon:'💎', xpNeeded:6000},
+  { level:10, name:'ماستر ديال المهام', icon:'🌟', xpNeeded:9000},
+];
+
+const ALL_BADGES = [
+  { id:'first',    icon:'🎉', name:'أول مهمة',     desc:'أنجزتي مهمتك الأولى',       check: (s)=> s.totalDone >= 1 },
+  { id:'five',     icon:'🖐',  name:'5 مهام',       desc:'أنجزتي 5 مهام',              check: (s)=> s.totalDone >= 5 },
+  { id:'ten',      icon:'🔟', name:'10 مهام',       desc:'أنجزتي 10 مهام',             check: (s)=> s.totalDone >= 10 },
+  { id:'streak3',  icon:'🔥', name:'3 أيام',        desc:'3 أيام متتالية',             check: (s)=> s.streak >= 3 },
+  { id:'streak7',  icon:'💥', name:'أسبوع كامل',    desc:'7 أيام متتالية',             check: (s)=> s.streak >= 7 },
+  { id:'speed',    icon:'⚡', name:'السرعة',         desc:'كملتي مهمة قبل وقتها',       check: (s)=> s.earlyFinish >= 1 },
+  { id:'perfect',  icon:'✨', name:'اليوم المثالي',  desc:'كملتي كل مهام اليوم',        check: (s)=> s.perfectDays >= 1 },
+  { id:'level5',   icon:'🎯', name:'المستوى 5',      desc:'وصلتي للمستوى 5',            check: (s)=> s.level >= 5 },
+  { id:'xp500',    icon:'💰', name:'500 XP',         desc:'جمعتي 500 نقطة',             check: (s)=> s.xp >= 500 },
+  { id:'early',    icon:'🌅', name:'الفجر',          desc:'زدتي مهمة قبل 7 صباحاً',     check: (s)=> s.earlyTask >= 1 },
+];
+
+let gameState = JSON.parse(localStorage.getItem('game_state') || JSON.stringify({
+  xp: 0, level: 1, streak: 0, lastDay: null,
+  totalDone: 0, earlyFinish: 0, perfectDays: 0, earlyTask: 0,
+  unlockedBadges: [], newBadges: []
+}));
+
+function getLevel(xp) {
+  let cur = LEVELS[0];
+  for (let l of LEVELS) { if (xp >= l.xpNeeded) cur = l; else break; }
+  return cur;
+}
+
+function getNextLevel(xp) {
+  for (let l of LEVELS) { if (l.xpNeeded > xp) return l; }
+  return null;
+}
+
+function saveGameState() {
+  localStorage.setItem('game_state', JSON.stringify(gameState));
+}
+
+function addXP(amount, reason='') {
+  const oldLevel = getLevel(gameState.xp);
+  gameState.xp += amount;
+  const newLevel = getLevel(gameState.xp);
+  saveGameState();
+  updateGameUI();
+
+  // Show XP popup
+  showXPPopup('+' + amount + ' XP');
+
+  // Level up!
+  if (newLevel.level > oldLevel.level) {
+    setTimeout(() => showLevelUp(newLevel), 600);
+    playBeep('success');
+  }
+
+  checkBadges();
+}
+
+function showXPPopup(text) {
+  const popup = document.createElement('div');
+  popup.className = 'xp-popup';
+  popup.textContent = text;
+  // Random position near center-top
+  popup.style.left = (30 + Math.random() * 40) + '%';
+  popup.style.top = '30%';
+  document.body.appendChild(popup);
+  setTimeout(() => popup.remove(), 1500);
+}
+
+function showLevelUp(levelData) {
+  const overlay = document.createElement('div');
+  overlay.className = 'levelup-overlay';
+  overlay.innerHTML = `
+    <div class="levelup-card">
+      <div class="levelup-emoji">${levelData.icon}</div>
+      <div class="levelup-title">🎊 ترقية! وصلتي ل</div>
+      <div class="levelup-level">المستوى ${levelData.level}</div>
+      <div class="levelup-name">${levelData.name}</div>
+      <button class="levelup-btn" onclick="this.closest('.levelup-overlay').remove()">شكراً! 🚀</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  launchConfetti();
+  playBeep('success');
+  vibrate([100,50,100,50,300]);
+}
+
+function checkBadges() {
+  let newUnlocked = [];
+  for (let badge of ALL_BADGES) {
+    if (!gameState.unlockedBadges.includes(badge.id) && badge.check(gameState)) {
+      gameState.unlockedBadges.push(badge.id);
+      gameState.newBadges = gameState.newBadges || [];
+      gameState.newBadges.push(badge.id);
+      newUnlocked.push(badge);
+    }
+  }
+  if (newUnlocked.length) {
+    saveGameState();
+    newUnlocked.forEach(b => {
+      setTimeout(() => {
+        showToast('🏆', `إنجاز جديد: ${b.name}!`, b.desc, 'success');
+        playBeep('success');
+        vibrate([200,100,200]);
+      }, 800);
+    });
+    updateBadgesUI();
+  }
+}
+
+function updateStreakOnOpen() {
+  const todayStr = new Date().toDateString();
+  if (gameState.lastDay !== todayStr) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    if (gameState.lastDay === yesterday.toDateString()) {
+      gameState.streak++;
+    } else if (gameState.lastDay !== todayStr) {
+      gameState.streak = 1;
+    }
+    gameState.lastDay = todayStr;
+    saveGameState();
+  }
+}
+
+function updateGameUI() {
+  const cur = getLevel(gameState.xp);
+  const next = getNextLevel(gameState.xp);
+
+  document.getElementById('levelIcon').textContent = cur.icon;
+  document.getElementById('levelTitle').textContent = 'المستوى ' + cur.level;
+  document.getElementById('levelName').textContent = cur.name;
+  document.getElementById('xpCount').textContent = gameState.xp;
+  document.getElementById('streakNum').textContent = gameState.streak;
+
+  if (next) {
+    const pct = ((gameState.xp - cur.xpNeeded) / (next.xpNeeded - cur.xpNeeded)) * 100;
+    document.getElementById('xpFill').style.width = Math.min(100, pct) + '%';
+    document.getElementById('xpNext').textContent = `باقيلك ${next.xpNeeded - gameState.xp} XP للمستوى ${next.level} (${next.name})`;
+  } else {
+    document.getElementById('xpFill').style.width = '100%';
+    document.getElementById('xpNext').textContent = '🌟 وصلتي لأعلى مستوى!';
+  }
+}
+
+function updateBadgesUI() {
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = ALL_BADGES.map(b => {
+    const unlocked = gameState.unlockedBadges.includes(b.id);
+    const isNew = (gameState.newBadges || []).includes(b.id);
+    return `
+      <div class="badge-item ${unlocked ? 'unlocked' : 'locked'}" title="${b.desc}">
+        ${isNew ? '<div class="badge-new">جديد!</div>' : ''}
+        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-name">${b.name}</div>
+      </div>
+    `;
+  }).join('');
+  // Clear new badges after showing
+  if (gameState.newBadges && gameState.newBadges.length) {
+    gameState.newBadges = [];
+    saveGameState();
+  }
+}
+
+// ====== CONFETTI ======
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = Array.from({length: 120}, () => ({
+    x: Math.random() * canvas.width,
+    y: -10,
+    w: 6 + Math.random() * 8,
+    h: 10 + Math.random() * 6,
+    color: ['#6c63ff','#ff6584','#43e97b','#f7971e','#fff','#ffd700'][Math.floor(Math.random()*6)],
+    vx: (Math.random()-0.5)*6,
+    vy: 3 + Math.random()*5,
+    rot: Math.random()*360,
+    vrot: (Math.random()-0.5)*10,
+    opacity: 1
+  }));
+
+  let frame;
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+      if (p.y > canvas.height * 0.7) p.opacity -= 0.02;
+      if (p.opacity > 0) { alive = true; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive) frame = requestAnimationFrame(animate);
+    else { ctx.clearRect(0,0,canvas.width,canvas.height); cancelAnimationFrame(frame); }
+  }
+  animate();
+}
+
 // ====== STATE ======
 let tasks = JSON.parse(localStorage.getItem('tasks_today') || '[]');
 // Clear if different day
@@ -618,28 +1153,71 @@ function updateDate() {
     `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 }
 
+// ====== SOUND ENGINE ======
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  return audioCtx;
+}
+
+function playBeep(type = 'normal') {
+  try {
+    const ctx = getAudioCtx();
+    const patterns = {
+      normal:  [{f:520,d:0.15},{f:660,d:0.2}],
+      warn:    [{f:440,d:0.1},{f:440,d:0.1},{f:440,d:0.3}],
+      urgent:  [{f:880,d:0.1},{f:660,d:0.1},{f:880,d:0.1},{f:660,d:0.3}],
+      success: [{f:523,d:0.1},{f:659,d:0.1},{f:784,d:0.25}],
+      plan:    [{f:392,d:0.15},{f:523,d:0.15},{f:659,d:0.3}],
+    };
+    const notes = patterns[type] || patterns.normal;
+    let time = ctx.currentTime;
+    notes.forEach(({f, d}) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.frequency.value = f;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.4, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + d);
+      osc.start(time);
+      osc.stop(time + d);
+      time += d + 0.05;
+    });
+  } catch(e) {}
+}
+
+function vibrate(pattern) {
+  if ('vibrate' in navigator) navigator.vibrate(pattern);
+}
+
 // ====== NOTIFICATIONS ======
 function requestNotifPermission() {
-  if ('Notification' in window) {
-    Notification.requestPermission().then(p => {
-      if (p === 'granted') {
-        document.getElementById('notifBanner').classList.add('hidden');
-        showToast('✅', 'الإشعارات فعّالة!', 'غادي توصلك التنبيهات ديال مهامك', 'success');
-      }
-    });
-  }
+  // Try unlock audio on first user interaction
+  try { getAudioCtx().resume(); } catch(e) {}
+  document.getElementById('notifBanner').classList.add('hidden');
+  showToast('✅', 'التنبيهات فعّالة!', 'غادي توصلك الصوت والاهتزاز ديال مهامك', 'success');
+  playBeep('success');
+  vibrate([100,50,100]);
 }
 
 function checkNotifBanner() {
-  if ('Notification' in window && Notification.permission === 'granted') {
-    document.getElementById('notifBanner').classList.add('hidden');
-  }
+  // always show banner to unlock audio
 }
 
-function sendNotification(title, body, icon='📋') {
-  if ('Notification' in window && Notification.permission === 'granted') {
-    new Notification(icon + ' ' + title, { body, icon: '/favicon.ico' });
-  }
+function sendNotification(title, body, soundType='normal') {
+  playBeep(soundType);
+  const vPatterns = {
+    normal: [200],
+    warn: [200, 100, 200],
+    urgent: [300, 100, 300, 100, 300],
+    success: [100, 50, 100, 50, 200],
+    plan: [400],
+  };
+  vibrate(vPatterns[soundType] || [200]);
 }
 
 // ====== TOAST ======
@@ -714,7 +1292,15 @@ function addTask() {
   const endH = String(Math.floor(endMin / 60)).padStart(2,'0');
   const endM = String(endMin % 60).padStart(2,'0');
 
-  showToast('✅', 'تزادات المهمة!', `"${name}" من ${start} حتى ${endH}:${endM}`, 'success');
+  showToast('✅', 'تزادات المهمة! +5 XP', `"${name}" من ${start} حتى ${endH}:${endM}`, 'success');
+
+  // Check early morning task badge
+  if (new Date().getHours() < 7) {
+    gameState.earlyTask++;
+    saveGameState();
+    checkBadges();
+  }
+  addXP(5);
 }
 
 function toggleTask(id) {
@@ -724,8 +1310,36 @@ function toggleTask(id) {
   saveTasks();
   renderTasks();
   if (t.done) {
-    showToast('🎉', 'برافو عليك!', `أنجزتي "${t.name}"`, 'success');
-    sendNotification('مرحبا!', `أنجزتي "${t.name}" 🎉`);
+    // Calculate XP: base 20, bonus if finished on time or early
+    const now = getCurrentMinutes();
+    const endMin = timeToMinutes(t.start) + t.duration;
+    let xpGain = 20;
+    let bonusMsg = '';
+
+    if (now <= endMin) {
+      xpGain += 10; bonusMsg = ' +10 بونوس في الوقت!';
+      gameState.earlyFinish++;
+    }
+    if (now < timeToMinutes(t.start) + Math.floor(t.duration * 0.7)) {
+      xpGain += 15; bonusMsg = ' +15 سرعة خارقة! ⚡';
+    }
+
+    gameState.totalDone++;
+
+    // Check perfect day
+    const remaining = tasks.filter(tt => !tt.done && tt.id !== id);
+    if (remaining.length === 0 && tasks.length > 1) {
+      gameState.perfectDays++;
+      xpGain += 30;
+      showToast('🌟', 'اليوم المثالي!', 'كملتي كل مهام اليوم! +30 XP', 'success');
+      launchConfetti();
+    }
+
+    saveGameState();
+    addXP(xpGain);
+    showToast('🎉', `برافو! +${xpGain} XP${bonusMsg}`, `أنجزتي "${t.name}"`, 'success');
+    playBeep('success');
+    vibrate([100,50,200]);
   }
 }
 
@@ -831,7 +1445,7 @@ function checkNotifications() {
     if (!notifiedTasks.has(key5) && now >= startMin - 5 && now < startMin) {
       notifiedTasks.add(key5);
       showToast('🔔', `قريبة تبدا: ${t.name}`, `تبدا من هنا 5 دقائق (${t.start})`, 'info');
-      sendNotification(`قريبة تبدا: ${t.name}`, `باقيلك 5 دقائق (${t.start})`);
+      sendNotification('', '', 'normal');
       saveTasks();
     }
 
@@ -840,7 +1454,7 @@ function checkNotifications() {
     if (!notifiedTasks.has(keyStart) && now >= startMin && now < startMin + 1) {
       notifiedTasks.add(keyStart);
       showToast('🚀', `ابدا دابا: ${t.name}!`, `عندك ${t.duration} دقيقة`, 'success');
-      sendNotification(`ابدا دابا: ${t.name}!`, `عندك ${t.duration} دقيقة باش تسالي ✅`);
+      sendNotification('', '', 'success');
       saveTasks();
     }
 
@@ -849,7 +1463,7 @@ function checkNotifications() {
     if (!notifiedTasks.has(keyWarn) && now >= endMin - 10 && now < endMin - 9) {
       notifiedTasks.add(keyWarn);
       showToast('⚠️', `قريب يسالي وقت: ${t.name}`, 'باقيلك 10 دقائق فقط!', 'warn');
-      sendNotification(`باقيلك 10 دقائق!`, `المهمة "${t.name}" غادي تسالي قريبا ⚠️`);
+      sendNotification('', '', 'warn');
       saveTasks();
     }
 
@@ -858,7 +1472,7 @@ function checkNotifications() {
     if (!notifiedTasks.has(keyEnd5) && now >= endMin - 5 && now < endMin - 4) {
       notifiedTasks.add(keyEnd5);
       showToast('🔴', `باقيلك 5 دقائق: ${t.name}`, 'عجل! الوقت يفوت 🏃', 'urgent');
-      sendNotification(`باقيلك 5 دقائق!`, `المهمة "${t.name}" غادي تسالي 🔴`);
+      sendNotification('', '', 'urgent');
       saveTasks();
     }
 
@@ -867,7 +1481,7 @@ function checkNotifications() {
     if (!notifiedTasks.has(keyOver) && now >= endMin && now < endMin + 1) {
       notifiedTasks.add(keyOver);
       showToast('❌', `فات وقت المهمة: ${t.name}`, 'واش سالتيها؟ علامتيها مكتملة؟', 'urgent');
-      sendNotification(`فات وقت المهمة!`, `"${t.name}" - واش سالتيها؟ ❌`);
+      sendNotification('', '', 'urgent');
       saveTasks();
     }
   });
@@ -877,11 +1491,14 @@ function checkNotifications() {
     planNotifDone = true;
     localStorage.setItem('plan_notif_' + todayStr, '1');
     showToast('🌙', 'خصك تخطط لغدا!', 'دير مهام غدا باش تبدا يومك مزيان 📅', 'plan');
-    sendNotification('🌙 خصك تخطط لغدا!', 'دير مهام غدا باش تبدا يومك مزيان 📅');
+    sendNotification('', '', 'plan');
   }
 }
 
 // ====== INIT ======
+updateStreakOnOpen();
+updateGameUI();
+updateBadgesUI();
 updateDate();
 updateClock();
 checkNotifBanner();
